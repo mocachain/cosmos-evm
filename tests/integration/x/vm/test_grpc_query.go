@@ -497,6 +497,30 @@ func (s *KeeperTestSuite) TestQueryValidatorAccount() {
 			true,
 		},
 		{
+			"success with a hex consensus address",
+			func() (*types.QueryValidatorAccountRequest, *types.QueryValidatorAccountResponse) {
+				val := s.Network.GetValidators()[0]
+				consAddr, err := val.GetConsAddr()
+				s.Require().NoError(err)
+
+				req := &types.QueryValidatorAccountRequest{
+					ConsAddress: common.BytesToAddress(consAddr).Hex(),
+				}
+
+				addrBz, err := s.Network.App.GetStakingKeeper().ValidatorAddressCodec().StringToBytes(val.OperatorAddress)
+				s.Require().NoError(err)
+
+				resp := &types.QueryValidatorAccountResponse{
+					AccountAddress: sdk.AccAddress(addrBz).String(),
+					Sequence:       0,
+					AccountNumber:  2,
+				}
+
+				return req, resp
+			},
+			true,
+		},
+		{
 			"success with seq and account number",
 			func() (*types.QueryValidatorAccountRequest, *types.QueryValidatorAccountResponse) {
 				val := s.Network.GetValidators()[0]
