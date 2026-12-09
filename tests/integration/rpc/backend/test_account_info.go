@@ -88,7 +88,7 @@ func (s *TestSuite) TestGetCode() {
 func (s *TestSuite) TestGetProof() {
 	blockNrInvalid := rpctypes.NewBlockNumber(big.NewInt(1))
 	blockNr := rpctypes.NewBlockNumber(big.NewInt(4))
-	blockNrZero := rpctypes.NewBlockNumber(big.NewInt(0))
+	blockNrLatest := rpctypes.EthLatestBlockNumber
 	address1 := utiltx.GenerateAddress()
 
 	testCases := []struct {
@@ -176,10 +176,10 @@ func (s *TestSuite) TestGetProof() {
 			},
 		},
 		{
-			"pass, 0 height",
+			"pass, latest",
 			address1,
 			[]string{"0x0"},
-			rpctypes.BlockNumberOrHash{BlockNumber: &blockNrZero},
+			rpctypes.BlockNumberOrHash{BlockNumber: &blockNrLatest},
 			func(bn rpctypes.BlockNumber, addr common.Address) {
 				height := int64(4)
 				s.backend.Ctx = rpctypes.ContextWithHeight(height)
