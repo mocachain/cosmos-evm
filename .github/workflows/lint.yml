@@ -70,10 +70,11 @@ jobs:
             .markdownlint.yml
             .markdownlintignore
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: env.GIT_DIFF
         with:
           node-version-file: contracts/package.json
+          check-latest: true
 
       - name: Report Node version
         if: env.GIT_DIFF

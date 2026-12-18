@@ -21,7 +21,7 @@
   "homepage": "https://github.com/cosmos/evm#readme",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=26.15.1"
   },
   "dependencies": {
     "@account-abstraction/contracts": "^0.6.0"
