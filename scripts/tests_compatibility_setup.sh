@@ -23,7 +23,7 @@ fi
 # Install Node.js and npm if missing
 if ! command -v npm >/dev/null 2>&1; then
 	curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
-	sudo apt-get install -y nodejs
+	sudo apt-get install -y nodejs=26.15.1-1nodesource1
 fi
 
 # -----------------------------------------------------------------------------

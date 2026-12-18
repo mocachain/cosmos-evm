@@ -53,7 +53,7 @@ jobs:
 
   markdown-lint:
     name: markdownlint (cli2, minimal)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read   # read-only permissions
@@ -70,11 +70,10 @@ jobs:
             .markdownlint.yml
             .markdownlintignore
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.GIT_DIFF
         with:
-          node-version-file: contracts/package.json
-          check-latest: true
+          node-version: 26.15.1
 
       - name: Report Node version
         if: env.GIT_DIFF
